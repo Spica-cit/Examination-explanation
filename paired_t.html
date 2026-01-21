@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>対応のあるt検定の解説</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- MathJax -->
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']]
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<header>
+  <h1>対応のあるt検定</h1>
+  <p class="subtitle">
+    同じ対象を2回測定したときの平均の差を調べる検定
+  </p>
+</header>
+
+<main>
+
+<section class="intro">
+  <h2>この検定は何をするもの？</h2>
+  <p>
+    対応のあるt検定は，
+    <strong>同じ人や同じ対象を2回測定したとき，
+    その平均に差があるかどうか</strong>
+    を調べるための検定です．
+  </p>
+</section>
+
+<section class="content">
+  <h2>具体例（実際の数値）</h2>
+  <p>
+    5名の被験者に対して，
+    実験前と実験後で同じテストを行ったとします．
+  </p>
+
+  <table border="1" cellpadding="6">
+    <tr>
+      <th>被験者</th>
+      <th>実験前</th>
+      <th>実験後</th>
+      <th>差（後 − 前）</th>
+    </tr>
+    <tr><td>1</td><td>60</td><td>68</td><td>8</td></tr>
+    <tr><td>2</td><td>55</td><td>60</td><td>5</td></tr>
+    <tr><td>3</td><td>70</td><td>75</td><td>5</td></tr>
+    <tr><td>4</td><td>65</td><td>72</td><td>7</td></tr>
+    <tr><td>5</td><td>58</td><td>63</td><td>5</td></tr>
+  </table>
+
+  <p>
+    対応のあるt検定では，
+    この<strong>差の列</strong>だけを使って検定を行います．
+  </p>
+</section>
+
+<section class="content">
+  <h2>t値を求める手順</h2>
+
+  <h3>① 差の平均</h3>
+  <p>
+    差の平均は，
+  </p>
+  <p style="text-align:center;">
+    $
+    \bar{d} = \frac{8 + 5 + 5 + 7 + 5}{5} = 6.0
+    $
+  </p>
+
+  <h3>② 差の標準偏差</h3>
+  <p>
+    差のばらつきを計算すると，
+  </p>
+  <p style="text-align:center;">
+    $
+    s_d \approx 1.41
+    $
+  </p>
+
+  <h3>③ t値の計算</h3>
+  <p>
+    対応のあるt検定のt値は次の式で求めます．
+  </p>
+
+  <p style="text-align:center;">
+    $
+    t = \frac{\bar{d}}{s_d / \sqrt{n}}
+    $
+  </p>
+
+  <p>
+    今回の例では，
+  </p>
+
+  <p style="text-align:center;">
+    $
+    t = \frac{6.0}{1.41 / \sqrt{5}} \approx 9.5
+    $
+  </p>
+</section>
+
+<section class="content">
+  <h2>p値はどこから出てくるのか</h2>
+  <p>
+    t値は，
+    「差がどれくらい大きいか」
+    を表す数値です．
+  </p>
+  <p>
+    次に，
+    <strong>そのt値がどれくらい珍しいか</strong>
+    を判断するために，
+    t分布を用いてp値を求めます．
+  </p>
+  <p>
+    今回は被験者が5名なので，
+    自由度は
+    $
+    n - 1 = 4
+    $
+    です．
+  </p>
+  <p>
+    自由度4のt分布において，
+    $t = 9.5$ は非常に大きな値であり，
+    p値は 0.01 よりも十分小さくなります．
+  </p>
+</section>
+
+<section class="content">
+  <h2>結果の解釈</h2>
+  <p>
+    p値が0.05未満であるため，
+    実験前後の得点差は
+    「偶然によるものとは考えにくい」
+    と判断します．
+  </p>
+</section>
+
+<section class="content">
+  <h2>論文での書き方（例）</h2>
+  <blockquote>
+    対応のあるt検定を行った結果，
+    実験前後で得点に有意な差が認められた
+    （t(4) = 9.5, p &lt; .01）．
+  </blockquote>
+</section>
+
+<section class="content">
+  <h2>まとめ</h2>
+  <ul>
+    <li>対応のあるt検定は「差」に注目する</li>
+    <li>t値は差の大きさを表す指標</li>
+    <li>p値はそのt値がどれくらい珍しいかを示す</li>
+  </ul>
+</section>
+
+<nav class="content">
+  <p>
+    トップページに戻る：
+    <a href="index.html">検定一覧</a>
+  </p>
+</nav>
+
+</main>
+
+<footer>
+  <p>
+    本ページは教育目的で作成されています．
+    実際の研究では，指導教員や専門書の指示に従ってください．
+  </p>
+</footer>
+
+</body>
+</html>

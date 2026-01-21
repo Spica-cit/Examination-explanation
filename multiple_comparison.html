@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>多重比較の重要性</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- MathJax -->
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']]
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<header>
+  <h1>多重比較の重要性</h1>
+  <p class="subtitle">
+    なぜ「検定をたくさん行う」と問題が起きるのか
+  </p>
+</header>
+
+<main>
+
+<section class="intro">
+  <h2>このページの目的</h2>
+  <p>
+    一元配置分散分析で
+    「有意差がある」
+    という結果が得られると，
+    次に次の疑問が生じます．
+  </p>
+  <p>
+    <strong>
+      どの群とどの群の間に差があるのか？
+    </strong>
+  </p>
+  <p>
+    この疑問に答える際に，
+    注意しなければならないのが
+    <strong>多重比較の問題</strong>
+    です．
+  </p>
+</section>
+
+<section class="content">
+  <h2>よくある誤り</h2>
+  <p>
+    3群以上ある場合，
+    すべての組み合わせについて
+    t検定を行いたくなります．
+  </p>
+  <p>
+    例えば，
+    群A，群B，群Cがある場合，
+  </p>
+
+  <ul>
+    <li>A と B</li>
+    <li>A と C</li>
+    <li>B と C</li>
+  </ul>
+
+  <p>
+    の3回のt検定を行うことになります．
+  </p>
+</section>
+
+<section class="content">
+  <h2>なぜ問題なのか</h2>
+  <p>
+    各t検定で有意水準を
+    0.05と設定したとします．
+  </p>
+  <p>
+    これは，
+    「本当は差がないのに，
+    5%の確率で有意になってしまう」
+    という意味です．
+  </p>
+  <p>
+    検定を1回だけ行うなら，
+    この確率は問題になりにくいですが，
+    回数が増えると事情が変わります．
+  </p>
+</section>
+
+<section class="content">
+  <h2>直感的な説明</h2>
+  <p>
+    検定を3回行うと，
+    少なくとも1回は
+    偶然有意になる確率は，
+    次のように計算できます．
+  </p>
+
+  <p style="text-align:center;">
+    $
+    1 - (1 - 0.05)^3 \approx 0.14
+    $
+  </p>
+
+  <p>
+    つまり，
+    本当は差がなくても，
+    <strong>約14%の確率で
+    「有意差あり」と判断してしまう</strong>
+    のです．
+  </p>
+  <p>
+    これを
+    <strong>第Ⅰ種の誤りの増加</strong>
+    と呼びます．
+  </p>
+</section>
+
+<section class="content">
+  <h2>分散分析との関係</h2>
+  <p>
+    一元配置分散分析は，
+    こうした問題を避けるために，
+    <strong>全体を1回の検定で評価</strong>
+    します．
+  </p>
+  <p>
+    その結果，
+    有意差があると分かった場合にのみ，
+    次の段階として
+    群間の比較を行います．
+  </p>
+</section>
+
+<section class="content">
+  <h2>多重比較とは</h2>
+  <p>
+    多重比較とは，
+    複数の群の比較を行う際に，
+    <strong>有意水準を調整する方法</strong>
+    の総称です．
+  </p>
+  <p>
+    これにより，
+    「検定をたくさん行ったために
+    有意になってしまう」
+    という問題を防ぎます．
+  </p>
+</section>
+
+<section class="content">
+  <h2>代表的な多重比較法</h2>
+  <p>
+    実際の研究では，
+    次のような方法がよく用いられます．
+  </p>
+
+  <ul>
+    <li>Bonferroni法</li>
+    <li>TukeyのHSD法</li>
+    <li>Scheffé法</li>
+  </ul>
+
+  <p>
+    それぞれ特徴がありますが，
+    共通しているのは，
+    <strong>偶然の有意差を抑える</strong>
+    という目的です．
+  </p>
+</section>
+
+<section class="content">
+  <h2>論文での位置づけ</h2>
+  <p>
+    一般的な論文では，
+    次の流れで解析が報告されます．
+  </p>
+
+  <ol>
+    <li>一元配置分散分析で全体を検定</li>
+    <li>有意であれば多重比較を実施</li>
+    <li>どの群間に差があるかを報告</li>
+  </ol>
+</section>
+
+<section class="content">
+  <h2>まとめ</h2>
+  <ul>
+    <li>検定回数が増えると誤判定が増える</li>
+    <li>分散分析はその問題を防ぐ第一段階</li>
+    <li>群間比較には多重比較が必須</li>
+  </ul>
+</section>
+
+<nav class="content">
+  <p>
+    トップページに戻る：
+    <a href="index.html">検定一覧</a>
+  </p>
+</nav>
+
+</main>
+
+<footer>
+  <p>
+    本ページは教育目的で作成されています．
+    実際の研究では，指導教員や専門書の指示に従ってください．
+  </p>
+</footer>
+
+</body>
+</html>

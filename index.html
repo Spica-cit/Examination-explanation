@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>統計的検定の基礎解説</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>統計的検定の基礎</h1>
+  <p class="subtitle">
+    実験結果を正しく解釈するための検定手法まとめ
+  </p>
+</header>
+
+<main>
+
+<section class="intro">
+  <h2>このサイトについて</h2>
+  <p>
+    本サイトは，
+    大学・大学院で行う実験や調査研究において，
+    よく用いられる統計的検定について，
+    初心者向けに解説することを目的としています．
+  </p>
+  <p>
+    数式だけでなく，
+    「なぜこの検定を使うのか」
+    「結果をどう解釈するのか」
+    を重視しています．
+  </p>
+</section>
+
+<section class="content">
+  <h2>平均を比較する検定</h2>
+  <ul>
+    <li>
+      <a href="paired_t.html">対応のあるt検定</a><br>
+      同じ対象を2条件で比較するときに使用します．
+    </li>
+    <li>
+      <a href="unpaired_t.html">対応のないt検定</a><br>
+      異なる2群の平均を比較するときに使用します．
+    </li>
+  </ul>
+</section>
+
+<section class="content">
+  <h2>3群以上を比較する検定</h2>
+  <ul>
+    <li>
+      <a href="anova.html">一元配置分散分析</a><br>
+      3群以上の平均に差があるかを調べます．
+    </li>
+    <li>
+      <a href="multiple_comparison.html">多重比較の重要性</a><br>
+      分散分析後に必要となる考え方を解説します．
+    </li>
+  </ul>
+</section>
+
+<section class="content">
+  <h2>ノンパラメトリック検定</h2>
+  <p>
+    正規分布を仮定できない場合に用います．
+  </p>
+  <ul>
+    <li>
+      <a href="wilcoxon.html">ウィルコクソンの符号付き順位検定</a><br>
+      対応のある2条件を順位で比較します．
+    </li>
+    <li>
+      <a href="mann_whitney.html">マン・ホイットニーのU検定</a><br>
+      対応のない2群を順位で比較します．
+    </li>
+  </ul>
+</section>
+
+<section class="content">
+  <h2>度数データを扱う検定</h2>
+  <ul>
+    <li>
+      <a href="chi_square.html">カイ二乗検定</a><br>
+      カテゴリ変数間の関連を調べます．
+    </li>
+    <li>
+      <a href="fisher.html">フィッシャーの正確確率検定</a><br>
+      サンプル数が少ない場合の2×2表に用います．
+    </li>
+  </ul>
+</section>
+
+<section class="content">
+  <h2>効果量</h2>
+  <ul>
+    <li>
+      <a href="cohen_d.html">Cohenの効果量 d</a><br>
+      差の大きさを数量的に評価します．
+    </li>
+  </ul>
+</section>
+
+<section class="content">
+  <h2>使い方の目安</h2>
+  <p>
+    どの検定を使えばよいか迷った場合は，
+    次の順で考えると分かりやすくなります．
+  </p>
+  <ol>
+    <li>比較したいのは平均か，度数か</li>
+    <li>群は2つか，3つ以上か</li>
+    <li>対応の有無はあるか</li>
+    <li>正規分布を仮定できるか</li>
+  </ol>
+</section>
+
+</main>
+
+<footer>
+  <p>
+    本サイトは教育目的で作成されています．
+    実際の研究では，指導教員や専門書の指示に従ってください．
+  </p>
+</footer>
+
+</body>
+</html>

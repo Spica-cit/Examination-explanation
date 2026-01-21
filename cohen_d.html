@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>Cohenの効果量 d の解説</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- MathJax -->
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']]
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<header>
+  <h1>Cohenの効果量 d</h1>
+  <p class="subtitle">
+    平均の差がどれくらい大きいかを表す指標
+  </p>
+</header>
+
+<main>
+
+<section class="intro">
+  <h2>効果量とは何か</h2>
+  <p>
+    統計的検定では，
+    p値を用いて
+    「差があるかどうか」
+    を判断します．
+  </p>
+  <p>
+    しかし，
+    p値だけでは
+    <strong>その差がどれくらい大きいのか</strong>
+    は分かりません．
+  </p>
+  <p>
+    効果量は，
+    差の<strong>大きさそのもの</strong>を表すための指標です．
+  </p>
+</section>
+
+<section class="content">
+  <h2>Cohenのdとは</h2>
+  <p>
+    Cohenの効果量 d は，
+    2つの平均の差を
+    <strong>標準偏差で標準化した値</strong>
+    です．
+  </p>
+  <p>
+    単位に依存しないため，
+    異なる研究間でも比較しやすい
+    という利点があります．
+  </p>
+</section>
+
+<section class="content">
+  <h2>具体例（対応のないt検定の例）</h2>
+  <p>
+    対応のないt検定のページで用いた，
+    次のデータを再び考えます．
+  </p>
+
+  <table border="1" cellpadding="6">
+    <tr>
+      <th>実験群</th>
+      <th>統制群</th>
+    </tr>
+    <tr><td>72</td><td>65</td></tr>
+    <tr><td>75</td><td>60</td></tr>
+    <tr><td>78</td><td>62</td></tr>
+    <tr><td>70</td><td>58</td></tr>
+    <tr><td>74</td><td>63</td></tr>
+  </table>
+
+  <p>
+    平均は，
+  </p>
+  <p style="text-align:center;">
+    $
+    \bar{x}_1 = 73.8 \quad,\quad
+    \bar{x}_2 = 61.6
+    $
+  </p>
+</section>
+
+<section class="content">
+  <h2>Cohenのdの計算式</h2>
+  <p>
+    対応のない2群比較における
+    Cohenのdは，
+    次の式で定義されます．
+  </p>
+
+  <p style="text-align:center;">
+    $
+    d = \frac{\bar{x}_1 - \bar{x}_2}{s_p}
+    $
+  </p>
+
+  <p>
+    ここで，
+    $s_p$ は
+    <strong>プールされた標準偏差</strong>
+    です．
+  </p>
+
+  <p style="text-align:center;">
+    $
+    s_p =
+    \sqrt{
+      \frac{(n_1 - 1)s_1^2 + (n_2 - 1)s_2^2}
+           {n_1 + n_2 - 2}
+    }
+    $
+  </p>
+</section>
+
+<section class="content">
+  <h2>数値を代入して計算する</h2>
+  <p>
+    前の例では，
+  </p>
+
+  <ul>
+    <li>$s_1 \approx 3.0$（実験群）</li>
+    <li>$s_2 \approx 2.7$（統制群）</li>
+    <li>$n_1 = n_2 = 5$</li>
+  </ul>
+
+  <p>
+    これらを用いると，
+  </p>
+
+  <p style="text-align:center;">
+    $
+    s_p \approx 2.85
+    $
+  </p>
+
+  <p>
+    したがって，
+  </p>
+
+  <p style="text-align:center;">
+    $
+    d = \frac{73.8 - 61.6}{2.85}
+      \approx 4.28
+    $
+  </p>
+</section>
+
+<section class="content">
+  <h2>dの大きさの目安</h2>
+  <p>
+    Cohenは，
+    dの大きさについて
+    次のような目安を示しています．
+  </p>
+
+  <table border="1" cellpadding="6">
+    <tr>
+      <th>dの値</th>
+      <th>解釈の目安</th>
+    </tr>
+    <tr><td>0.2</td><td>小さい効果</td></tr>
+    <tr><td>0.5</td><td>中程度の効果</td></tr>
+    <tr><td>0.8</td><td>大きい効果</td></tr>
+  </table>
+
+  <p>
+    今回の例では，
+    非常に大きな効果があった
+    と解釈されます．
+  </p>
+</section>
+
+<section class="content">
+  <h2>p値との違い</h2>
+  <p>
+    p値は，
+    「差があるかどうか」
+    を判断する指標です．
+  </p>
+  <p>
+    一方，
+    Cohenのdは，
+    「差がどれくらい大きいか」
+    を表します．
+  </p>
+  <p>
+    研究では，
+    <strong>p値と効果量の両方を報告する</strong>
+    ことが重要です．
+  </p>
+</section>
+
+<section class="content">
+  <h2>論文での書き方（例）</h2>
+  <blockquote>
+    対応のないt検定の結果，
+    実験群と統制群の得点に有意な差が認められた
+    （t(8) = 6.8, p &lt; .01, d = 4.28）．
+  </blockquote>
+</section>
+
+<section class="content">
+  <h2>まとめ</h2>
+  <ul>
+    <li>Cohenのdは平均差の大きさを表す</li>
+    <li>単位に依存しないため比較しやすい</li>
+    <li>p値とあわせて解釈・報告する</li>
+  </ul>
+</section>
+
+<nav class="content">
+  <p>
+    トップページに戻る：
+    <a href="index.html">検定一覧</a>
+  </p>
+</nav>
+
+</main>
+
+<footer>
+  <p>
+    本ページは教育目的で作成されています．
+    実際の研究では，指導教員や専門書の指示に従ってください．
+  </p>
+</footer>
+
+</body>
+</html>

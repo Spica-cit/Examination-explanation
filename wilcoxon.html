@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ウィルコクソンの符号付き順位検定</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- MathJax -->
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']]
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<header>
+  <h1>ウィルコクソンの符号付き順位検定</h1>
+  <p class="subtitle">
+    正規分布を仮定しない対応のある検定
+  </p>
+</header>
+
+<main>
+
+<section class="intro">
+  <h2>この検定は何をするもの？</h2>
+  <p>
+    ウィルコクソンの符号付き順位検定は，
+    <strong>対応のある2条件の差</strong>
+    を調べるための検定です．
+  </p>
+  <p>
+    対応のあるt検定と目的は同じですが，
+    <strong>データが正規分布に従うという仮定</strong>
+    を必要としません．
+  </p>
+</section>
+
+<section class="content">
+  <h2>どんなときに使うのか</h2>
+  <p>
+    次のような場合に，
+    ウィルコクソン検定が用いられます．
+  </p>
+
+  <ul>
+    <li>サンプルサイズが小さい</li>
+    <li>外れ値が多い</li>
+    <li>分布の形が明らかに歪んでいる</li>
+    <li>順序尺度のデータを扱う</li>
+  </ul>
+
+  <p>
+    この検定は，
+    <strong>ノンパラメトリック検定</strong>
+    に分類されます．
+  </p>
+</section>
+
+<section class="content">
+  <h2>対応のあるt検定との違い</h2>
+  <table border="1" cellpadding="6">
+    <tr>
+      <th></th>
+      <th>対応のあるt検定</th>
+      <th>ウィルコクソン検定</th>
+    </tr>
+    <tr>
+      <td>仮定</td>
+      <td>差が正規分布</td>
+      <td>分布の仮定なし</td>
+    </tr>
+    <tr>
+      <td>使用する情報</td>
+      <td>差の大きさ</td>
+      <td>差の順位</td>
+    </tr>
+  </table>
+</section>
+
+<section class="content">
+  <h2>具体例</h2>
+  <p>
+    8名の被験者について，
+    実験前と実験後の得点を比較します．
+  </p>
+
+  <table border="1" cellpadding="6">
+    <tr>
+      <th>被験者</th>
+      <th>実験前</th>
+      <th>実験後</th>
+    </tr>
+    <tr><td>1</td><td>60</td><td>65</td></tr>
+    <tr><td>2</td><td>55</td><td>54</td></tr>
+    <tr><td>3</td><td>70</td><td>75</td></tr>
+    <tr><td>4</td><td>68</td><td>72</td></tr>
+    <tr><td>5</td><td>62</td><td>62</td></tr>
+    <tr><td>6</td><td>58</td><td>60</td></tr>
+    <tr><td>7</td><td>64</td><td>66</td></tr>
+    <tr><td>8</td><td>66</td><td>70</td></tr>
+  </table>
+</section>
+
+<section class="content">
+  <h2>差と符号を求める</h2>
+  <p>
+    各被験者について，
+    「実験後 − 実験前」
+    を計算します．
+  </p>
+
+  <table border="1" cellpadding="6">
+    <tr>
+      <th>被験者</th>
+      <th>差</th>
+      <th>符号</th>
+    </tr>
+    <tr><td>1</td><td>+5</td><td>+</td></tr>
+    <tr><td>2</td><td>-1</td><td>-</td></tr>
+    <tr><td>3</td><td>+5</td><td>+</td></tr>
+    <tr><td>4</td><td>+4</td><td>+</td></tr>
+    <tr><td>5</td><td>0</td><td>除外</td></tr>
+    <tr><td>6</td><td>+2</td><td>+</td></tr>
+    <tr><td>7</td><td>+2</td><td>+</td></tr>
+    <tr><td>8</td><td>+4</td><td>+</td></tr>
+  </table>
+
+  <p>
+    差が0のデータは，
+    検定から除外します．
+  </p>
+</section>
+
+<section class="content">
+  <h2>順位を付ける</h2>
+  <p>
+    差の絶対値に対して，
+    小さい順に順位を付けます．
+  </p>
+
+  <p>
+    同じ値がある場合は，
+    平均順位を用います．
+  </p>
+</section>
+
+<section class="content">
+  <h2>検定統計量</h2>
+  <p>
+    正の符号の順位和を $T_+$，
+    負の符号の順位和を $T_-$
+    とします．
+  </p>
+  <p>
+    検定統計量 $T$ は，
+    次の小さい方です．
+  </p>
+
+  <p style="text-align:center;">
+    $
+    T = \min(T_+, T_-)
+    $
+  </p>
+</section>
+
+<section class="content">
+  <h2>結果の解釈</h2>
+  <p>
+    標本数が小さい場合は，
+    ウィルコクソン検定表を用いて
+    p値を求めます．
+  </p>
+  <p>
+    p &lt; 0.05 であれば，
+    実験前後に
+    有意な差があると判断します．
+  </p>
+</section>
+
+<section class="content">
+  <h2>論文での書き方（例）</h2>
+  <blockquote>
+    ウィルコクソンの符号付き順位検定の結果，
+    実験前後の得点に有意な差が認められた
+    （V = 2, p &lt; .05）．
+  </blockquote>
+</section>
+
+<section class="content">
+  <h2>まとめ</h2>
+  <ul>
+    <li>対応のある2条件を比較する</li>
+    <li>正規分布を仮定しない</li>
+    <li>差の順位に基づいて検定する</li>
+  </ul>
+</section>
+
+<nav class="content">
+  <p>
+    トップページに戻る：
+    <a href="index.html">検定一覧</a>
+  </p>
+</nav>
+
+</main>
+
+<footer>
+  <p>
+    本ページは教育目的で作成されています．
+    実際の研究では，指導教員や専門書の指示に従ってください．
+  </p>
+</footer>
+
+</body>
+</html>

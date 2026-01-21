@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>フィッシャーの正確確率検定の解説</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- MathJax -->
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']]
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<header>
+  <h1>フィッシャーの正確確率検定</h1>
+  <p class="subtitle">
+    少数データでも正確に関連を調べる検定
+  </p>
+</header>
+
+<main>
+
+<section class="intro">
+  <h2>この検定は何をするもの？</h2>
+  <p>
+    フィッシャーの正確確率検定は，
+    2×2分割表において，
+    2つのカテゴリ変数の間に
+    関連があるかどうかを調べる検定です．
+  </p>
+  <p>
+    特に，
+    <strong>サンプル数が少ない場合</strong>
+    に用いられます．
+  </p>
+</section>
+
+<section class="content">
+  <h2>なぜこの検定が必要なのか</h2>
+  <p>
+    カイ二乗検定は，
+    観測度数が十分に大きいことを前提としています．
+  </p>
+  <p>
+    しかし，
+    期待度数が小さいセルがある場合，
+    カイ二乗検定の結果は
+    信頼できなくなります．
+  </p>
+  <p>
+    そのような状況でも
+    正確にp値を計算できるのが，
+    フィッシャーの正確確率検定です．
+  </p>
+</section>
+
+<section class="content">
+  <h2>具体例</h2>
+  <p>
+    ある治療法と改善の有無の関係を調べます．
+  </p>
+
+  <table border="1" cellpadding="6">
+    <tr>
+      <th></th>
+      <th>改善あり</th>
+      <th>改善なし</th>
+      <th>合計</th>
+    </tr>
+    <tr>
+      <th>治療あり</th>
+      <td>3</td>
+      <td>1</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>治療なし</th>
+      <td>1</td>
+      <td>3</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>合計</th>
+      <td>4</td>
+      <td>4</td>
+      <td>8</td>
+    </tr>
+  </table>
+</section>
+
+<section class="content">
+  <h2>カイ二乗検定との違い</h2>
+  <table border="1" cellpadding="6">
+    <tr>
+      <th></th>
+      <th>カイ二乗検定</th>
+      <th>フィッシャー検定</th>
+    </tr>
+    <tr>
+      <td>前提条件</td>
+      <td>期待度数が十分大きい</td>
+      <td>前提条件なし</td>
+    </tr>
+    <tr>
+      <td>p値</td>
+      <td>近似値</td>
+      <td>正確な値</td>
+    </tr>
+    <tr>
+      <td>主な用途</td>
+      <td>サンプル数が多い場合</td>
+      <td>サンプル数が少ない場合</td>
+    </tr>
+  </table>
+</section>
+
+<section class="content">
+  <h2>考え方のポイント</h2>
+  <p>
+    フィッシャーの正確確率検定では，
+    行と列の合計が固定されていると仮定します．
+  </p>
+  <p>
+    その条件のもとで，
+    今回のような分割表が
+    <strong>どれくらい起こりにくいか</strong>
+    を計算します．
+  </p>
+</section>
+
+<section class="content">
+  <h2>確率の計算式</h2>
+  <p>
+    2×2表における確率は，
+    次の式で計算されます．
+  </p>
+
+  <p style="text-align:center;">
+    $
+    P =
+    \frac{
+      \binom{a+b}{a}
+      \binom{c+d}{c}
+    }{
+      \binom{n}{a+c}
+    }
+    $
+  </p>
+
+  <p>
+    ここで，
+    $a,b,c,d$ は各セルの度数，
+    $n$ は全体の合計です．
+  </p>
+</section>
+
+<section class="content">
+  <h2>p値の意味</h2>
+  <p>
+    観測された表と，
+    それ以上に極端な表が
+    生じる確率の合計が，
+    p値になります．
+  </p>
+  <p>
+    p &lt; 0.05 の場合，
+    2つの変数の間に
+    有意な関連がある
+    と判断します．
+  </p>
+</section>
+
+<section class="content">
+  <h2>論文での書き方（例）</h2>
+  <blockquote>
+    フィッシャーの正確確率検定の結果，
+    治療の有無と改善の有無の間に
+    有意な関連が認められた
+    （p = .029）．
+  </blockquote>
+</section>
+
+<section class="content">
+  <h2>まとめ</h2>
+  <ul>
+    <li>2×2表専用の検定である</li>
+    <li>サンプル数が少ない場合に有効</li>
+    <li>カイ二乗検定の代替として使われる</li>
+  </ul>
+</section>
+
+<nav class="content">
+  <p>
+    トップページに戻る：
+    <a href="index.html">検定一覧</a>
+  </p>
+</nav>
+
+</main>
+
+<footer>
+  <p>
+    本ページは教育目的で作成されています．
+    実際の研究では，指導教員や専門書の指示に従ってください．
+  </p>
+</footer>
+
+</body>
+</html>

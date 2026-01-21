@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>マン・ホイットニーのU検定</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- MathJax -->
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']]
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<header>
+  <h1>マン・ホイットニーのU検定</h1>
+  <p class="subtitle">
+    正規分布を仮定しない対応のない2群比較
+  </p>
+</header>
+
+<main>
+
+<section class="intro">
+  <h2>この検定は何をするもの？</h2>
+  <p>
+    マン・ホイットニーのU検定は，
+    <strong>独立した2群の差</strong>
+    を調べるための検定です．
+  </p>
+  <p>
+    目的は対応のないt検定と同じですが，
+    <strong>正規分布を仮定しない</strong>
+    点が異なります．
+  </p>
+</section>
+
+<section class="content">
+  <h2>どんなときに使うのか</h2>
+  <p>
+    次のような場合に，
+    マン・ホイットニーのU検定が適しています．
+  </p>
+
+  <ul>
+    <li>2群が独立している</li>
+    <li>サンプルサイズが小さい</li>
+    <li>分布が歪んでいる</li>
+    <li>外れ値の影響を受けたくない</li>
+    <li>順序尺度のデータを扱う</li>
+  </ul>
+</section>
+
+<section class="content">
+  <h2>対応のないt検定との違い</h2>
+  <table border="1" cellpadding="6">
+    <tr>
+      <th></th>
+      <th>対応のないt検定</th>
+      <th>マン・ホイットニーU検定</th>
+    </tr>
+    <tr>
+      <td>仮定</td>
+      <td>正規分布</td>
+      <td>仮定なし</td>
+    </tr>
+    <tr>
+      <td>比較対象</td>
+      <td>平均</td>
+      <td>順位</td>
+    </tr>
+    <tr>
+      <td>分類</td>
+      <td>パラメトリック</td>
+      <td>ノンパラメトリック</td>
+    </tr>
+  </table>
+</section>
+
+<section class="content">
+  <h2>具体例</h2>
+  <p>
+    2つの独立した群について，
+    テスト得点を比較します．
+  </p>
+
+  <table border="1" cellpadding="6">
+    <tr>
+      <th>群A</th>
+      <th>群B</th>
+    </tr>
+    <tr><td>72</td><td>65</td></tr>
+    <tr><td>75</td><td>60</td></tr>
+    <tr><td>78</td><td>62</td></tr>
+    <tr><td>70</td><td>58</td></tr>
+    <tr><td>74</td><td>63</td></tr>
+  </table>
+</section>
+
+<section class="content">
+  <h2>順位を付ける</h2>
+  <p>
+    2群のデータをまとめて，
+    小さい順に順位を付けます．
+  </p>
+
+  <table border="1" cellpadding="6">
+    <tr>
+      <th>値</th>
+      <th>群</th>
+      <th>順位</th>
+    </tr>
+    <tr><td>58</td><td>B</td><td>1</td></tr>
+    <tr><td>60</td><td>B</td><td>2</td></tr>
+    <tr><td>62</td><td>B</td><td>3</td></tr>
+    <tr><td>63</td><td>B</td><td>4</td></tr>
+    <tr><td>65</td><td>B</td><td>5</td></tr>
+    <tr><td>70</td><td>A</td><td>6</td></tr>
+    <tr><td>72</td><td>A</td><td>7</td></tr>
+    <tr><td>74</td><td>A</td><td>8</td></tr>
+    <tr><td>75</td><td>A</td><td>9</td></tr>
+    <tr><td>78</td><td>A</td><td>10</td></tr>
+  </table>
+</section>
+
+<section class="content">
+  <h2>順位和を計算する</h2>
+  <p>
+    各群の順位の合計を求めます．
+  </p>
+
+  <ul>
+    <li>群Aの順位和：$R_A = 6 + 7 + 8 + 9 + 10 = 40$</li>
+    <li>群Bの順位和：$R_B = 1 + 2 + 3 + 4 + 5 = 15$</li>
+  </ul>
+</section>
+
+<section class="content">
+  <h2>U値の計算</h2>
+  <p>
+    マン・ホイットニーのU値は，
+    次の式で計算されます．
+  </p>
+
+  <p style="text-align:center;">
+    $
+    U_A = n_A n_B + \frac{n_A (n_A + 1)}{2} - R_A
+    $
+  </p>
+
+  <p style="text-align:center;">
+    $
+    U_B = n_A n_B + \frac{n_B (n_B + 1)}{2} - R_B
+    $
+  </p>
+
+  <p>
+    今回は，
+    $n_A = n_B = 5$ なので，
+  </p>
+
+  <p style="text-align:center;">
+    $
+    U_A = 25 + 15 - 40 = 0
+    $
+  </p>
+
+  <p>
+    検定統計量 $U$ は，
+    小さい方の値を用います．
+  </p>
+</section>
+
+<section class="content">
+  <h2>結果の解釈</h2>
+  <p>
+    標本数が小さい場合は，
+    U分布表を用いてp値を求めます．
+  </p>
+  <p>
+    p &lt; 0.05 であれば，
+    2群の分布に有意な差がある
+    と判断します．
+  </p>
+</section>
+
+<section class="content">
+  <h2>論文での書き方（例）</h2>
+  <blockquote>
+    マン・ホイットニーのU検定の結果，
+    群間に有意な差が認められた
+    （U = 0, p &lt; .01）．
+  </blockquote>
+</section>
+
+<section class="content">
+  <h2>まとめ</h2>
+  <ul>
+    <li>対応のない2群を比較する</li>
+    <li>正規分布を仮定しない</li>
+    <li>順位に基づいて差を評価する</li>
+  </ul>
+</section>
+
+<nav class="content">
+  <p>
+    トップページに戻る：
+    <a href="index.html">検定一覧</a>
+  </p>
+</nav>
+
+</main>
+
+<footer>
+  <p>
+    本ページは教育目的で作成されています．
+    実際の研究では，指導教員や専門書の指示に従ってください．
+  </p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>一元配置分散分析の解説</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- MathJax -->
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']]
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<header>
+  <h1>一元配置分散分析</h1>
+  <p class="subtitle">
+    3群以上の平均の差を検定する方法
+  </p>
+</header>
+
+<main>
+
+<section class="intro">
+  <h2>この検定は何をするもの？</h2>
+  <p>
+    一元配置分散分析（ANOVA）は，
+    <strong>3つ以上の群の平均に差があるかどうか</strong>
+    を調べるための検定です．
+  </p>
+  <p>
+    対応のないt検定は2群までしか扱えませんが，
+    一元配置分散分析は
+    それを3群以上に拡張した方法と考えることができます．
+  </p>
+</section>
+
+<section class="content">
+  <h2>なぜt検定を繰り返してはいけないのか</h2>
+  <p>
+    3群以上の場合，
+    すべての組み合わせでt検定を行うと，
+    <strong>偶然による有意差が出やすくなる</strong>
+    という問題があります．
+  </p>
+  <p>
+    一元配置分散分析では，
+    全体を一度の検定で評価することで，
+    この問題を防ぎます．
+  </p>
+</section>
+
+<section class="content">
+  <h2>具体例</h2>
+  <p>
+    ある教材の学習効果を，
+    3つの学習方法で比較したとします．
+  </p>
+
+  <table border="1" cellpadding="6">
+    <tr>
+      <th>方法A</th>
+      <th>方法B</th>
+      <th>方法C</th>
+    </tr>
+    <tr><td>70</td><td>65</td><td>80</td></tr>
+    <tr><td>72</td><td>68</td><td>78</td></tr>
+    <tr><td>68</td><td>70</td><td>82</td></tr>
+    <tr><td>75</td><td>66</td><td>79</td></tr>
+  </table>
+
+  <p>
+    各群の平均は，
+  </p>
+
+  <p style="text-align:center;">
+    $
+    \bar{x}_A = 71.3 \quad
+    \bar{x}_B = 67.3 \quad
+    \bar{x}_C = 79.8
+    $
+  </p>
+</section>
+
+<section class="content">
+  <h2>分散分析の考え方</h2>
+  <p>
+    一元配置分散分析では，
+    次の2つのばらつきを比較します．
+  </p>
+
+  <ul>
+    <li>群間のばらつき（平均の違い）</li>
+    <li>群内のばらつき（個人差）</li>
+  </ul>
+
+  <p>
+    群間のばらつきが，
+    群内のばらつきに比べて
+    十分大きければ，
+    「平均に差がある」
+    と判断します．
+  </p>
+</section>
+
+<section class="content">
+  <h2>平方和の定義</h2>
+  <p>
+    分散分析では，
+    ばらつきを
+    <strong>平方和</strong>
+    で表します．
+  </p>
+
+  <ul>
+    <li>群間平方和：$SS_B$</li>
+    <li>群内平方和：$SS_W$</li>
+  </ul>
+
+  <p style="text-align:center;">
+    $
+    SS_B = \sum n_i (\bar{x}_i - \bar{x})^2
+    $
+  </p>
+
+  <p style="text-align:center;">
+    $
+    SS_W = \sum \sum (x_{ij} - \bar{x}_i)^2
+    $
+  </p>
+
+  <p>
+    ここで，
+    $\bar{x}$ は全体平均です．
+  </p>
+</section>
+
+<section class="content">
+  <h2>平均平方とF値</h2>
+  <p>
+    平方和を自由度で割ることで，
+    平均平方を求めます．
+  </p>
+
+  <p style="text-align:center;">
+    $
+    MS_B = \frac{SS_B}{k - 1}
+    $
+  </p>
+
+  <p style="text-align:center;">
+    $
+    MS_W = \frac{SS_W}{N - k}
+    $
+  </p>
+
+  <p>
+    これらの比が，
+    F値です．
+  </p>
+
+  <p style="text-align:center;">
+    $
+    F = \frac{MS_B}{MS_W}
+    $
+  </p>
+</section>
+
+<section class="content">
+  <h2>F値の意味</h2>
+  <p>
+    F値は，
+    「群間のばらつきが，
+    群内のばらつきの何倍か」
+    を表しています．
+  </p>
+  <p>
+    F値が大きいほど，
+    群の平均に差がある可能性が高くなります．
+  </p>
+</section>
+
+<section class="content">
+  <h2>結果の解釈</h2>
+  <p>
+    F分布を用いてp値を求め，
+    次のように判断します．
+  </p>
+
+  <ul>
+    <li>p &lt; 0.05：少なくとも1群に平均の差がある</li>
+    <li>p ≥ 0.05：平均の差は確認できない</li>
+  </ul>
+
+  <p>
+    どの群同士が異なるかは，
+    分散分析だけでは分かりません．
+  </p>
+</section>
+
+<section class="content">
+  <h2>論文での書き方（例）</h2>
+  <blockquote>
+    一元配置分散分析を行った結果，
+    学習方法の主効果が有意であった
+    （F(2, 9) = 15.3, p &lt; .01）．
+  </blockquote>
+</section>
+
+<section class="content">
+  <h2>まとめ</h2>
+  <ul>
+    <li>3群以上の平均を同時に比較できる</li>
+    <li>分散の比から差の有無を判断する</li>
+    <li>有意でも群の組み合わせは別途検討が必要</li>
+  </ul>
+</section>
+
+<section class="content">
+  <h2>注意：この結果だけでは不十分</h2>
+  <p>
+    一元配置分散分析で有意差が得られても，
+    どの群同士に差があるのかは分かりません．
+  </p>
+  <p>
+    ここで個別にt検定を行うと，
+    偽陽性が増えるという問題があります．
+  </p>
+  <p>
+    この問題を避けるために，
+    <a href="multiple_comparison.html">
+      多重比較
+    </a>
+    を行います．
+  </p>
+</section>
+
+<nav class="content">
+  <p>
+    トップページに戻る：
+    <a href="index.html">検定一覧</a>
+  </p>
+</nav>
+
+</main>
+
+<footer>
+  <p>
+    本ページは教育目的で作成されています．
+    実際の研究では，指導教員や専門書の指示に従ってください．
+  </p>
+</footer>
+
+</body>
+</html>

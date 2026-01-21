@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>対応のないt検定の解説</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- MathJax -->
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']]
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<header>
+  <h1>対応のないt検定</h1>
+  <p class="subtitle">
+    別々の2つのグループの平均の差を調べる検定
+  </p>
+</header>
+
+<main>
+
+<section class="intro">
+  <h2>この検定は何をするもの？</h2>
+  <p>
+    対応のないt検定は，
+    <strong>互いに独立した2つのグループの平均に差があるかどうか</strong>
+    を調べるための検定です．
+  </p>
+  <p>
+    同じ人を2回測定する場合ではなく，
+    <strong>別々の対象から得られたデータ</strong>
+    を比較するときに用います．
+  </p>
+</section>
+
+<section class="content">
+  <h2>具体例（実際の数値）</h2>
+  <p>
+    例として，
+    実験群と統制群の2つのグループに分けて，
+    テスト得点を測定したとします．
+  </p>
+
+  <table border="1" cellpadding="6">
+    <tr>
+      <th>実験群</th>
+      <th>統制群</th>
+    </tr>
+    <tr><td>72</td><td>65</td></tr>
+    <tr><td>75</td><td>60</td></tr>
+    <tr><td>78</td><td>62</td></tr>
+    <tr><td>70</td><td>58</td></tr>
+    <tr><td>74</td><td>63</td></tr>
+  </table>
+
+  <p>
+    この2つのグループは，
+    同じ人ではなく，
+    互いに独立しているとします．
+  </p>
+</section>
+
+<section class="content">
+  <h2>t値を求める手順</h2>
+
+  <h3>① 各グループの平均</h3>
+  <p style="text-align:center;">
+    $
+    \bar{x}_1 = 73.8 \quad （実験群）
+    $
+    <br>
+    $
+    \bar{x}_2 = 61.6 \quad （統制群）
+    $
+  </p>
+
+  <h3>② 各グループの標準偏差</h3>
+  <p>
+    それぞれのばらつきを計算すると，
+  </p>
+  <p style="text-align:center;">
+    $
+    s_1 \approx 3.0 \quad,\quad
+    s_2 \approx 2.7
+    $
+  </p>
+
+  <h3>③ t値の計算</h3>
+  <p>
+    対応のないt検定（等分散を仮定する場合）のt値は，
+    次の式で求めます．
+  </p>
+
+  <p style="text-align:center;">
+    $
+    t =
+    \frac{\bar{x}_1 - \bar{x}_2}
+    {\sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}}
+    $
+  </p>
+
+  <p>
+    今回は両群とも人数が5名なので，
+    $n_1 = n_2 = 5$ です．
+  </p>
+
+  <p style="text-align:center;">
+    $
+    t =
+    \frac{73.8 - 61.6}
+    {\sqrt{\frac{3.0^2}{5} + \frac{2.7^2}{5}}}
+    \approx 6.8
+    $
+  </p>
+</section>
+
+<section class="content">
+  <h2>p値はどこから出てくるのか</h2>
+  <p>
+    t値は，
+    「2つのグループの差がどれくらい大きいか」
+    を表す指標です．
+  </p>
+  <p>
+    次に，
+    <strong>そのt値がどれくらい珍しいか</strong>
+    を判断するために，
+    t分布を用いてp値を求めます．
+  </p>
+  <p>
+    等分散を仮定する対応のないt検定では，
+    自由度は
+    $
+    n_1 + n_2 - 2 = 8
+    $
+    となります．
+  </p>
+  <p>
+    自由度8のt分布において，
+    $t = 6.8$ は非常に大きな値であり，
+    p値は 0.01 よりも十分小さくなります．
+  </p>
+</section>
+
+<section class="content">
+  <h2>結果の解釈</h2>
+  <p>
+    p値が0.05未満であるため，
+    実験群と統制群の平均には，
+    「偶然とは考えにくい差がある」
+    と判断します．
+  </p>
+</section>
+
+<section class="content">
+  <h2>論文での書き方（例）</h2>
+  <blockquote>
+    対応のないt検定を行った結果，
+    実験群と統制群の得点に有意な差が認められた
+    （t(8) = 6.8, p &lt; .01）．
+  </blockquote>
+</section>
+
+<section class="content">
+  <h2>まとめ</h2>
+  <ul>
+    <li>別々の2つのグループの平均を比較する検定</li>
+    <li>t値は平均差をばらつきで割った指標</li>
+    <li>p値はそのt値がどれくらい珍しいかを示す</li>
+  </ul>
+</section>
+
+<nav class="content">
+  <p>
+    トップページに戻る：
+    <a href="index.html">検定一覧</a>
+  </p>
+</nav>
+
+</main>
+
+<footer>
+  <p>
+    本ページは教育目的で作成されています．
+    実際の研究では，指導教員や専門書の指示に従ってください．
+  </p>
+</footer>
+
+</body>
+</html>
